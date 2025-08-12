@@ -1,6 +1,13 @@
-import { bootstrapApplication } from '@angular/platform-browser';
-import { appConfig } from './app/app.config';
-import { App } from './app/app';
+import { loadRemoteModule } from '@angular-architects/module-federation';
 
-bootstrapApplication(App, appConfig)
-  .catch((err) => console.error(err));
+loadRemoteModule({
+  remoteEntry: 'http://localhost:3001/remoteEntry.js',
+  remoteName: 'remote_app',
+  exposedModule: './Button'
+}).then((m) => {
+  // Aqui m é o módulo exportado pelo remote, que no caso é o Button React Component
+  // Como é React, você pode montar dentro do Angular via ReactDOM.createRoot em um elemento div
+
+  // Ou se preferir, use o Web Component (wc-button) no template Angular, que é mais simples
+});
+
